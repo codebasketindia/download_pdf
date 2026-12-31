@@ -578,6 +578,24 @@ async fn numbers_twenty_files_with_one_name_three_at_a_time() {
     assert_eq!(server.peak.load(Ordering::SeqCst), MAX_PARALLEL);
 }
 
+/// Answers a TLS handshake with plain text. It then waits for the client to hang
+/// up, because closing first on Windows can reset the connection and lose the text.
+async fn not_a_tls_server() -> String {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("https://{}/a.pdf", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        while let Ok((mut stream, _)) = listener.accept().await {
+            tokio::spawn(async move {
+                let mut buffer = [0; 4096];
+                let _ = stream.read(&mut buffer).await;
+                let _ = stream.write_all(b"HTTP/1.1 400 Bad Request\r\n\r\n").await;
+                while matches!(stream.read(&mut buffer).await, Ok(n) if n > 0) {}
+            });
+        }
+    });
+    url
+}
+
 #[tokio::test]
 async fn one_broken_link_does_not_affect_the_others() {
     let server = Server::start(|request, mut stream| async move {
@@ -589,7 +607,7 @@ async fn one_broken_link_does_not_affect_the_others() {
     .await;
     let mut items = server.items(&["/1.pdf", "/bad.pdf", "/3.pdf", "/4.pdf", "/5.pdf", "/6.pdf"]);
     items[3].url = "javascript:alert(1)".into();
-    items[4].url = server.base.replace("http:", "https:");
+    items[4].url = not_a_tls_server().await;
     let outcome = run_with(items, config()).await;
     assert_eq!(outcome.error(2), Some(AppError::NoResponse));
     assert_eq!(outcome.error(4), Some(AppError::InvalidUrl));
