@@ -12,8 +12,8 @@ const MAX_SPREADSHEET_BYTES: u64 = 200 * 1024 * 1024;
 
 /// Spreadsheet formats the app can read. Keep in step with src/lib/formats.ts.
 const SPREADSHEET_EXTENSIONS: [&str; 25] = [
-    "xlsx", "xlsm", "xlsb", "xltx", "xltm", "xls", "xlt", "xla", "xlam", "csv", "tsv", "tab", "txt",
-    "prn", "ods", "ots", "fods", "numbers", "xml", "html", "htm", "dbf", "slk", "dif", "et",
+    "xlsx", "xlsm", "xlsb", "xltx", "xltm", "xls", "xlt", "xla", "xlam", "csv", "tsv", "tab",
+    "txt", "prn", "ods", "ots", "fods", "numbers", "xml", "html", "htm", "dbf", "slk", "dif", "et",
 ];
 
 /// Accepts a full path to a folder the app can write to.
@@ -112,7 +112,12 @@ fn probe(folder: &Path) -> io::Result<()> {
         COUNTER.fetch_add(1, Ordering::Relaxed)
     );
     let path = folder.join(name);
-    drop(OpenOptions::new().write(true).create_new(true).open(&path)?);
+    drop(
+        OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&path)?,
+    );
     fs::remove_file(&path)
 }
 
@@ -136,7 +141,10 @@ mod tests {
     fn creates_a_missing_folder_only_when_asked() {
         let dir = tempfile::tempdir().unwrap();
         let missing = dir.path().join("a").join("b");
-        assert_eq!(check_folder(&text(&missing), false), Err(AppError::FolderMissing));
+        assert_eq!(
+            check_folder(&text(&missing), false),
+            Err(AppError::FolderMissing)
+        );
         assert!(!missing.exists());
         assert_eq!(check_folder(&text(&missing), true), Ok(missing.clone()));
         assert!(missing.is_dir());
@@ -148,7 +156,11 @@ mod tests {
         let file = dir.path().join("file");
         fs::write(&file, "x").unwrap();
         for path in ["", "   ", "Downloads", "../x", "/tmp/a\0b", &text(&file)] {
-            assert_eq!(check_folder(path, true), Err(AppError::InvalidFolder), "{path:?}");
+            assert_eq!(
+                check_folder(path, true),
+                Err(AppError::InvalidFolder),
+                "{path:?}"
+            );
         }
     }
 
@@ -193,12 +205,18 @@ mod tests {
         }
         let folder = dir.path().join("folder.xlsx");
         fs::create_dir(&folder).unwrap();
-        assert_eq!(read_spreadsheet_file(&text(&folder)), Err(AppError::UnsupportedFile));
+        assert_eq!(
+            read_spreadsheet_file(&text(&folder)),
+            Err(AppError::UnsupportedFile)
+        );
         assert_eq!(
             read_spreadsheet_file(&text(&dir.path().join("missing.xlsx"))),
             Err(AppError::CannotRead)
         );
-        assert_eq!(read_spreadsheet_file("a.xlsx"), Err(AppError::UnsupportedFile));
+        assert_eq!(
+            read_spreadsheet_file("a.xlsx"),
+            Err(AppError::UnsupportedFile)
+        );
     }
 
     #[test]
@@ -210,9 +228,15 @@ mod tests {
             .unwrap()
             .set_len(MAX_SPREADSHEET_BYTES + 1)
             .unwrap();
-        assert_eq!(read_spreadsheet_file(&text(&path)), Err(AppError::FileTooLarge));
+        assert_eq!(
+            read_spreadsheet_file(&text(&path)),
+            Err(AppError::FileTooLarge)
+        );
         // A file that grows while it is being read.
-        assert_eq!(read_limited(&b"12345"[..], 2, 4), Err(AppError::FileTooLarge));
+        assert_eq!(
+            read_limited(&b"12345"[..], 2, 4),
+            Err(AppError::FileTooLarge)
+        );
         assert_eq!(read_limited(&b"1234"[..], 4, 4), Ok(b"1234".to_vec()));
     }
 }

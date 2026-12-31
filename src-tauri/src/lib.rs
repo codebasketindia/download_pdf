@@ -341,7 +341,9 @@ mod tests {
             .begin(move || flag.store(state.slot().is_none(), Ordering::SeqCst))
             .unwrap();
         // A panic must also end the run and report it.
-        guard.finish_after(async { panic!("expected in this test") }).await;
+        guard
+            .finish_after(async { panic!("expected in this test") })
+            .await;
         assert!(free.load(Ordering::SeqCst));
         assert!(downloads.begin(|| {}).is_ok());
     }

@@ -37,7 +37,8 @@ pub fn is_sign_in_page(final_url: &Url) -> bool {
     ];
 
     let host = host(final_url);
-    if SIGN_IN_HOSTS.contains(&host.as_str()) || SIGN_IN_SUFFIXES.iter().any(|s| host.ends_with(s)) {
+    if SIGN_IN_HOSTS.contains(&host.as_str()) || SIGN_IN_SUFFIXES.iter().any(|s| host.ends_with(s))
+    {
         return true;
     }
     // Only the last path part counts, so /login/manual.pdf is still a file.
@@ -60,7 +61,11 @@ pub fn drive_confirm_url(html: &str, page: &Url) -> Option<Url> {
     let inputs: Vec<(&str, &str)> = tags[start + 1..]
         .iter()
         .take_while(|t| t.name != "/form")
-        .filter(|t| t.name == "input" && t.attr("type").is_some_and(|v| v.eq_ignore_ascii_case("hidden")))
+        .filter(|t| {
+            t.name == "input"
+                && t.attr("type")
+                    .is_some_and(|v| v.eq_ignore_ascii_case("hidden"))
+        })
         .filter_map(|t| Some((t.attr("name")?, t.attr("value").unwrap_or(""))))
         .collect();
     let kept: Vec<(String, String)> = url
@@ -68,7 +73,12 @@ pub fn drive_confirm_url(html: &str, page: &Url) -> Option<Url> {
         .filter(|(key, _)| !inputs.iter().any(|(name, _)| name == key))
         .map(|(k, v)| (k.into_owned(), v.into_owned()))
         .collect();
-    set_query(&mut url, kept.iter().map(|(k, v)| (k.as_str(), v.as_str())).chain(inputs));
+    set_query(
+        &mut url,
+        kept.iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .chain(inputs),
+    );
 
     (url.scheme() == "https" && is_google_download_host(&url)).then_some(url)
 }
@@ -108,7 +118,10 @@ fn query_value(url: &Url, name: &str) -> Option<String> {
 }
 
 fn valid_id(id: &str) -> bool {
-    id.len() >= 10 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+    id.len() >= 10
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
 }
 
 fn set_query<'a>(url: &mut Url, pairs: impl IntoIterator<Item = (&'a str, &'a str)>) {
@@ -131,7 +144,11 @@ fn drive_direct(url: &Url) -> Option<Url> {
     }
     let mut direct = Url::parse("https://drive.usercontent.google.com/download").ok()?;
     let resource_key = query_value(url, "resourcekey");
-    let mut pairs = vec![("id", id.as_str()), ("export", "download"), ("confirm", "t")];
+    let mut pairs = vec![
+        ("id", id.as_str()),
+        ("export", "download"),
+        ("confirm", "t"),
+    ];
     if let Some(key) = &resource_key {
         pairs.push(("resourcekey", key));
     }
@@ -322,8 +339,9 @@ mod tests {
 
     #[test]
     fn converts_google_drive_links() {
-        let expected =
-            format!("https://drive.usercontent.google.com/download?id={ID}&export=download&confirm=t");
+        let expected = format!(
+            "https://drive.usercontent.google.com/download?id={ID}&export=download&confirm=t"
+        );
         for link in [
             format!("https://drive.google.com/file/d/{ID}/view?usp=sharing"),
             format!("https://drive.google.com/file/d/{ID}"),
@@ -348,11 +366,15 @@ mod tests {
     #[test]
     fn converts_google_docs_links() {
         assert_eq!(
-            direct(&format!("https://docs.google.com/document/d/{ID}/edit#heading=1")),
+            direct(&format!(
+                "https://docs.google.com/document/d/{ID}/edit#heading=1"
+            )),
             format!("https://docs.google.com/document/d/{ID}/export?format=docx")
         );
         assert_eq!(
-            direct(&format!("https://docs.google.com/spreadsheets/u/0/d/{ID}/edit?gid=0")),
+            direct(&format!(
+                "https://docs.google.com/spreadsheets/u/0/d/{ID}/edit?gid=0"
+            )),
             format!("https://docs.google.com/spreadsheets/d/{ID}/export?format=xlsx")
         );
         assert_eq!(
@@ -459,6 +481,9 @@ mod tests {
         assert_eq!(drive_confirm_url("<form id=other action=/x>", &page), None);
         assert!(drive_confirm_url("<form id=\"download-form\" action=\"é", &page).is_some());
         let other = Url::parse("https://example.com/").unwrap();
-        assert_eq!(drive_confirm_url(&form("https://drive.google.com/x"), &other), None);
+        assert_eq!(
+            drive_confirm_url(&form("https://drive.google.com/x"), &other),
+            None
+        );
     }
 }

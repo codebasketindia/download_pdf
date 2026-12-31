@@ -508,6 +508,7 @@ pub struct Reservation {
 }
 
 impl Reservation {
+    #[cfg(test)]
     pub fn path(&self) -> &Path {
         &self.path
     }
