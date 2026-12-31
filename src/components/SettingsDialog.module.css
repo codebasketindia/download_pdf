@@ -1,0 +1,138 @@
+.overlay {
+  position: fixed;
+  inset: 48px 0 0 0;
+  z-index: 5;
+  display: flex;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(4, 12, 14, 0.78);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--dialog);
+  box-shadow: 0 0 0 1px var(--line), 0 32px 80px rgba(0, 0, 0, 0.55);
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.input {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--input-line);
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.browse,
+.cancel,
+.save {
+  height: 52px;
+  padding: 0 24px;
+  border-radius: var(--radius-small);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.browse {
+  background: var(--line);
+}
+
+.cancel {
+  background: transparent;
+}
+
+.save {
+  padding: 0 36px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.browse:disabled,
+.cancel:disabled,
+.save:disabled,
+.create:disabled {
+  opacity: 0.6;
+}
+
+.help {
+  color: var(--muted);
+}
+
+.errorRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--error);
+}
+
+.error svg {
+  flex: none;
+}
+
+.create {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-small);
+  background: var(--line);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}

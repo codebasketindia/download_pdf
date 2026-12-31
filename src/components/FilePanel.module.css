@@ -1,0 +1,156 @@
+.panel {
+  flex: 1 1 340px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 100%;
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.file {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.change {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-small);
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.change:disabled,
+.action:disabled {
+  opacity: 0.45;
+}
+
+.progress {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.big {
+  font-size: 104px;
+  line-height: 100px;
+  font-weight: 300;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.big5 {
+  font-size: 84px;
+}
+
+.big6 {
+  font-size: 72px;
+}
+
+.big7 {
+  font-size: 56px;
+}
+
+.summary {
+  position: relative;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--muted);
+}
+
+.folder {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.folderIcon {
+  flex: none;
+  color: var(--accent);
+}
+
+.folderText {
+  min-width: 0;
+}
+
+.folderLabel {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.folderPath {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  gap: 10px;
+}
+
+.action {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  padding: 0 6px;
+  border-radius: var(--radius-main);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.actionSmall {
+  font-size: 16px;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.secondary {
+  background: var(--raised);
+  color: var(--text);
+}
+
+/* A two-line file name still fits in the smallest window. */
+@media (max-width: 960px) {
+  .panel {
+    gap: 14px;
+  }
+}

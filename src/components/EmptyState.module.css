@@ -1,0 +1,113 @@
+.area {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0 16px 16px;
+  overflow: auto;
+}
+
+.drop {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px 56px;
+  min-height: min-content;
+  padding: 40px 56px;
+  border: 1.5px dashed var(--drop-line);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.dragging {
+  border-color: var(--accent);
+  background: var(--dialog);
+}
+
+.intro {
+  display: flex;
+  flex: 1 1 380px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+}
+
+.headline {
+  margin: 0;
+  font-size: 58px;
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 400px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--muted);
+}
+
+.import {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 32px;
+  border-radius: var(--radius-main);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 17px;
+  font-weight: 600;
+  transition: filter 120ms ease;
+}
+
+.import:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.import:active:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.import:disabled {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.formats {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  flex: 1 1 400px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: var(--cell);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lit {
+  background: var(--accent);
+}
+
+/* Below this width the two halves would wrap and need scrolling. */
+@media (max-width: 983px) {
+  .drop {
+    flex-wrap: nowrap;
+  }
+}

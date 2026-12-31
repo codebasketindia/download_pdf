@@ -1,0 +1,24 @@
+:root {
+  --bg: #081417;
+  --panel: #0e2024;
+  --dialog: #142b30;
+  --raised: #1c363b;
+  --cell: #183036;
+  --cell-link: #16423a;
+  --line: #2a474c;
+  --text: #eaf4f2;
+  --muted: #b3c6c7;
+  --accent: #5ef0b0;
+  --on-accent: #04211a;
+  --error: #ffb27a;
+
+  /* Border shades taken from the design reference */
+  --drop-line: #46686d;
+  --input-line: #6d9095;
+
+  --font: "Geist Variable", Geist, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --radius-panel: 20px;
+  --radius-main: 14px;
+  --radius-small: 12px;
+  --radius-cell: 6px;
+}

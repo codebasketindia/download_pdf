@@ -1,0 +1,82 @@
+.bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  height: 48px;
+  padding-left: 24px;
+}
+
+/* A press on the logo reaches the bar, which is the drag region. */
+.logo {
+  flex: none;
+  pointer-events: none;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.settings,
+.control {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.settings {
+  width: 48px;
+  color: var(--text);
+}
+
+.control {
+  width: 46px;
+  color: var(--muted);
+  cursor: default;
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+.controls {
+  display: flex;
+  height: 100%;
+}
+
+.settings:hover,
+.control:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.settings:active,
+.control:active {
+  background: var(--line);
+}
+
+.close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+.close:active {
+  background: #a52416;
+  color: #fff;
+}
+
+/* The buttons touch the window edge, so the ring is drawn inside. */
+.settings:focus-visible,
+.control:focus-visible {
+  outline-offset: -3px;
+}

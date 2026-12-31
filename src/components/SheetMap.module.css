@@ -1,0 +1,58 @@
+.map {
+  display: grid;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* The row's cells take part in the map's own grid. */
+.row {
+  display: contents;
+}
+
+.label {
+  height: 18px;
+  line-height: 18px;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowLabel {
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  overflow: hidden;
+  border-radius: var(--radius-cell);
+  background: var(--cell);
+}
+
+.link {
+  background: var(--cell-link);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.failed {
+  background: var(--error);
+  color: var(--on-accent);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: bottom;
+  transition: transform 160ms linear;
+}
